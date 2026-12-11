@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | VitrineX</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<div class="pagina">
+    <div class="cartao">
+        <header class="cabecalho">
+            <span class="marca">VitrineX</span>
+        </header>
+
+        <main class="conteudo">
+            <h1>Acesse sua conta</h1>
+
+            <div class="alerta alerta-erro" role="alert" th:if="${param.erro != null}">E-mail ou senha inválidos</div>
+            <div class="alerta alerta-erro" role="alert" th:if="${param.vazio != null}">Preencha o e-mail e a senha para continuar.</div>
+            <div class="alerta alerta-erro" role="alert" th:if="${param.emailInvalido != null}">Informe um e-mail em formato válido.</div>
+            <div class="alerta alerta-sucesso" role="status" th:if="${param.logout != null}">Você saiu da sua conta com sucesso.</div>
+            <div class="alerta alerta-erro" id="mensagem-js" role="alert" hidden></div>
+
+            <form id="form-login" th:action="@{/login}" method="post" novalidate>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="nome@exemplo.com"
+                           autocomplete="username" required>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                        <button type="button" id="alternar-senha" class="alternar-senha"
+                                aria-controls="senha" aria-pressed="false">Mostrar</button>
+                    </div>
+                </div>
+
+                <div class="acoes">
+                    <button type="submit" class="botao botao-principal">Entrar</button>
+                    <button type="button" class="botao botao-secundario" disabled aria-disabled="true"
+                            title="O cadastro estará disponível em uma próxima etapa">Criar conta</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>
